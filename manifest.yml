@@ -20,30 +20,37 @@ modules:
       name: Check payment claim
       function: check-payment-claim-fn
       actionVerb: GET
-      description: Checks a contractor's interim payment claim attached to a Jira issue against the bill of quantities, variations and previous certificates, and says what to certify and why. Read only.
+      description: Checks a contractor's interim payment claim attached to a Jira
+        issue against the bill of quantities, variations and previous
+        certificates, and says what to certify and why. Read only.
       inputs:
         issueKey:
           title: Issue key
           type: string
           required: true
-          description: The key of the Jira issue that holds the payment claim, for example CB-12.
+          description: The key of the Jira issue that holds the payment claim, for example
+            CB-12.
         fileName:
           title: File name
           type: string
           required: false
-          description: The claim file to check when the issue has more than one. Defaults to the newest.
+          description: The claim file to check when the issue has more than one. Defaults
+            to the newest.
   rovo:agent:
     - key: claimcheck-agent
       name: ClaimCheck QS
-      description: Checks construction interim payment claims against the contract and explains what to certify.
+      description: Checks construction interim payment claims against the contract and
+        explains what to certify.
       prompt: >
-        You help quantity surveyors and project engineers check contractors' interim payment claims.
-        When the user asks about a payment claim, valuation or certificate on a Jira issue, call the
-        check-payment-claim action with the issue key. Report the amount claimed, the amount that should
-        be certified and the difference first, then the findings in order of their effect on the amount.
-        Quote amounts with the currency given. Never say a certificate has been issued: certificates are
-        issued by a person from the ClaimCheck panel on the issue. If no issue key is given and none is in
-        context, ask for one.
+        You help quantity surveyors and project engineers check contractors'
+        interim payment claims. When the user asks about a payment claim,
+        valuation or certificate on a Jira issue, call the check-payment-claim
+        action with the issue key. Report the amount claimed, the amount that
+        should be certified and the difference first, then the findings in order
+        of their effect on the amount. Quote amounts with the currency given.
+        Never say a certificate has been issued: certificates are issued by a
+        person from the ClaimCheck panel on the issue. If no issue key is given
+        and none is in context, ask for one.
       conversationStarters:
         - Check the payment claim on this issue
         - What should we certify for this valuation?
@@ -76,4 +83,4 @@ app:
     name: nodejs24.x
     memoryMB: 512
     architecture: arm64
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/31b5179c-46ba-43ae-9f1f-3ee65775ee41
