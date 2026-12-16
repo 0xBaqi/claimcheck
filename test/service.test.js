@@ -187,4 +187,22 @@ describe('service', () => {
     expect(r.findings.length).toBeGreaterThan(5);
     await expect(svc.checkForAgent({ issueKey: 'not a key' })).rejects.toThrow(/not an issue key/);
   });
+
+  // IPC 01 has no errors, but materials on site at 80% and advance recovery make the
+  // sum to certify (21,418,950) lower than the sum claimed (21,943,950).
+  it('does not call an error-free claim "as claimed" when the contract terms change the sum', async () => {
+    await setUpContract();
+    const r = await svc.checkForAgent({ issueKey: 'CB-2' });
+    expect(r).toMatchObject({ claimedAmountDue: 21943950, recommendedAmountDue: 21418950, difference: -525000 });
+    expect(r.verdict).not.toMatch(/as claimed/i);
+    expect(r.verdict).toMatch(/contract terms/);
+    expect(r.findings.map((f) => f.finding).join(' ')).toMatch(/Materials on site/);
+    expect(r.findings.reduce((s, f) => s + f.effect, 0)).toBe(-525000);
+
+    await svc.postReview({ issueKey: 'CB-2', source: { attachmentId: '201' } });
+    const comment = JSON.stringify(jira.comments.at(-1).body);
+    expect(comment).not.toMatch(/certified as submitted/);
+    expect(comment).toMatch(/contract terms adjust the amount/);
+    expect(comment).toMatch(/Materials on site/);
+  });
 });

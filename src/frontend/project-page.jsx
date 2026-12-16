@@ -73,7 +73,7 @@ function Certificates({ data }) {
       { key: 'net', content: <Text>{money(cert.netCumulative, c)}</Text> },
       {
         key: 'flags',
-        content: cert.findings?.critical ? <Lozenge appearance="removed">{`${cert.findings.critical} adjusted`}</Lozenge> : <Lozenge appearance="success">as claimed</Lozenge>,
+        content: cert.findings?.critical ? <Lozenge appearance="removed">{`${cert.findings.critical} adjusted`}</Lozenge> : Math.abs((cert.claimedDue ?? 0) - (cert.amountDue ?? 0)) < 0.005 ? <Lozenge appearance="success">as claimed</Lozenge> : <Lozenge appearance="success">terms adjusted</Lozenge>,
       },
     ],
   }));

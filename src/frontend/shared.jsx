@@ -37,11 +37,15 @@ export const SeverityLozenge = ({ severity }) => {
 
 const VERDICT = {
   clean: { label: 'Certify as claimed', appearance: 'success' },
+  cleanAdjusted: { label: 'Certify per terms', appearance: 'success' },
   review: { label: 'Certify after checks', appearance: 'moved' },
   adjusted: { label: 'Certify a lower sum', appearance: 'removed' },
 };
-export const VerdictLozenge = ({ verdict }) => {
-  const v = VERDICT[verdict] ?? VERDICT.review;
+// "As claimed" only when the sum to certify equals the sum claimed: a claim with no
+// errors can still be adjusted by the contract terms (materials on site, advance recovery).
+export const VerdictLozenge = ({ verdict, difference = 0 }) => {
+  const key = verdict === 'clean' && Math.abs(difference) >= 0.005 ? 'cleanAdjusted' : verdict;
+  const v = VERDICT[key] ?? VERDICT.review;
   return <Lozenge appearance={v.appearance} isBold>{v.label}</Lozenge>;
 };
 

@@ -175,7 +175,7 @@ function Report({ result }) {
   return (
     <Stack space="space.200">
       <Inline space="space.100" alignBlock="center" shouldWrap>
-        <VerdictLozenge verdict={report.verdict} />
+        <VerdictLozenge verdict={report.verdict} difference={v.difference} />
         <Text size="small" color="color.text.subtle">
           {`${result.fileName}${result.sheet ? ` (${result.sheet})` : ''} · ${n.critical} to adjust, ${n.warning} to check, ${n.info} notes`}
         </Text>

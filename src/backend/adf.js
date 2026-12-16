@@ -40,10 +40,15 @@ function valuationRows(report) {
 export function reviewComment(report, { certNo, fileName }) {
   const m = (n) => formatMoney(n, report.settings.currency);
   const v = report.valuation;
-  const shown = report.findings.filter((f) => f.severity !== 'info').slice(0, MAX_FINDINGS);
+  // Notes that change the amount (materials on site, advance recovery) are shown too,
+  // so the difference is explained in the comment.
+  const listed = report.findings.filter((f) => f.severity !== 'info' || f.impact);
+  const shown = listed.slice(0, MAX_FINDINGS);
+  const asClaimed = Math.abs(v.difference) < 0.005;
+  const termsNote = `The contract terms adjust the amount: ${m(v.certified.amountDue)} is due against ${m(v.claimed.amountDue)} claimed.`;
   const verdict = {
-    clean: ['success', 'No errors found. The claim can be certified as submitted.'],
-    review: ['warning', 'No money changes, but some items need checking before certifying.'],
+    clean: ['success', asClaimed ? 'No errors found. The claim can be certified as submitted.' : `No errors found. ${termsNote}`],
+    review: ['warning', asClaimed ? 'No money changes, but some items need checking before certifying.' : `Some items need checking before certifying. ${termsNote}`],
     adjusted: ['error', `The claim needs adjusting: ${m(v.certified.amountDue)} is due against ${m(v.claimed.amountDue)} claimed.`],
   }[report.verdict];
   const content = [
@@ -57,7 +62,7 @@ export function reviewComment(report, { certNo, fileName }) {
   ];
   if (shown.length > 0) {
     content.push(table(['', 'Item', 'Finding', 'Effect'], shown.map((f) => [SEVERITY_LABEL[f.severity], f.itemKey ?? 'Summary', `${f.title}. ${f.detail}`, f.impact ? m(f.impact) : '–'])));
-    if (report.findings.filter((f) => f.severity !== 'info').length > shown.length) {
+    if (listed.length > shown.length) {
       content.push(paragraph(`Showing the first ${MAX_FINDINGS} findings. Open ClaimCheck on this issue to see them all.`));
     }
   }

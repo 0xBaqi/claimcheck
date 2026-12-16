@@ -291,13 +291,15 @@ export function createService({ jira, store, now = () => new Date().toISOString(
         certificateNo: position.certNo,
         alreadyCertified: Boolean(position.own),
         currency: report.settings.currency,
-        verdict: { clean: 'Can be certified as claimed', review: 'Needs checking before certifying', adjusted: 'Needs adjusting before certifying' }[report.verdict],
+        verdict: report.verdict === 'clean' && Math.abs(v.difference) >= 0.005
+          ? 'No errors found, but the contract terms change the amount to certify'
+          : { clean: 'Can be certified as claimed', review: 'Needs checking before certifying', adjusted: 'Needs adjusting before certifying' }[report.verdict],
         claimedAmountDue: v.claimed.amountDue,
         recommendedAmountDue: v.certified.amountDue,
         difference: v.difference,
         payableIncludingTaxes: v.certified.payable,
         percentComplete: v.percentComplete,
-        findings: report.findings.filter((f) => f.severity !== 'info').slice(0, 15).map((f) => ({ severity: f.severity, item: f.itemKey, finding: `${f.title}. ${f.detail}`, effect: f.impact })),
+        findings: report.findings.filter((f) => f.severity !== 'info' || f.impact).slice(0, 15).map((f) => ({ severity: f.severity, item: f.itemKey, finding: `${f.title}. ${f.detail}`, effect: f.impact })),
         note: 'Certificates are issued by a person from the ClaimCheck panel on the issue; this check changes nothing.',
       };
     },
