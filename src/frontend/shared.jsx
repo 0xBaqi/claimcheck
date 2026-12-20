@@ -1,6 +1,6 @@
 import React from 'react';
 import { invoke } from '@forge/bridge';
-import { Lozenge, SectionMessage, Text } from '@forge/react';
+import { Inline, Label, Lozenge, SectionMessage, Text, Toggle } from '@forge/react';
 import { formatMoney, formatQty } from '../engine/numbers.js';
 
 // Every resolver answers { ok, data } or { ok: false, error, code }.
@@ -55,3 +55,11 @@ export const ErrorBox = ({ error, title = 'That did not work' }) =>
       <Text>{error}</Text>
     </SectionMessage>
   ) : null;
+
+// UI Kit's Toggle uses its label for screen readers only, so show one beside it.
+export const LabelledToggle = ({ id, label, ...props }) => (
+  <Inline space="space.050" alignBlock="center">
+    <Toggle id={id} label={label} {...props} />
+    <Label labelFor={id}>{label}</Label>
+  </Inline>
+);

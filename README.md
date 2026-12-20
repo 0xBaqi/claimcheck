@@ -15,9 +15,9 @@ Defaults follow the FIDIC 1999 Red Book: retention per clause 14.3, advance reco
 ## Try it
 
 1. Install the app on a Jira Cloud site and open a project.
-2. Open **Apps > ClaimCheck** in the project sidebar. On the Contract tab, attach `samples/boq.csv` and `samples/variations.csv` to any issue, enter its key and import both. On Settings, set the advance payment to 28,296,225.
-3. Attach `samples/claim-ipc01.csv` to a new issue. In the ClaimCheck panel, check it and issue certificate No. 1 (₦21,418,950).
-4. Attach `samples/claim-ipc02.xlsx` to another issue and check it. The contractor claims ₦37,750,287.50; ClaimCheck recommends ₦23,067,900 and lists the planted errors: a quantity above the BoQ, a rate above the contract rate, an arithmetic slip, an item not in the contract, a previous quantity that disagrees with certificate No. 1, short retention and missing advance recovery.
+2. Attach `samples/boq.csv` and `samples/variations.csv` to any issue. Open **ClaimCheck** from the project's tabs (it may be under **More**). On the Contract tab, enter the issue's key, find the files and import both. On Settings, set the advance payment to 28,296,225.
+3. Attach `samples/claim-ipc01.csv` to a new issue. Click the apps button beside the issue title and choose **ClaimCheck** to show its panel. In the panel, check it and issue certificate No. 1 (₦21,418,950).
+4. After certificate No. 1 is issued, attach `samples/claim-ipc02.xlsx` to another issue, open the panel the same way and check it. The contractor claims ₦37,750,287.50; ClaimCheck recommends ₦23,067,900 and lists the planted errors: a quantity above the BoQ, a rate above the contract rate, an arithmetic slip, an item not in the contract, a previous quantity that disagrees with certificate No. 1, short retention and missing advance recovery.
 
 ## Develop
 

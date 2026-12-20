@@ -24,11 +24,10 @@ import ForgeReconciler, {
   Tabs,
   Text,
   TextArea,
-  Toggle,
   xcss,
 } from '@forge/react';
 import { showFlag } from '@forge/bridge';
-import { call, money, qty, pct, when, SeverityLozenge, VerdictLozenge, ErrorBox } from './shared.jsx';
+import { call, money, qty, pct, when, SeverityLozenge, VerdictLozenge, ErrorBox, LabelledToggle } from './shared.jsx';
 
 const card = xcss({
   backgroundColor: 'color.background.neutral.subtle',
@@ -334,7 +333,7 @@ const App = () => {
       <Stack space="space.100">
         <Inline spread="space-between" alignBlock="center" shouldWrap space="space.100">
           <Heading size="small">{certified ? `Claim behind certificate No. ${state.certNo}` : `Check the claim for certificate No. ${state.certNo}`}</Heading>
-          {state.files.length ? <Toggle id="cc-paste" label="Paste instead" isChecked={pasting} onChange={() => setPasting(!pasting)} /> : null}
+          {state.files.length ? <LabelledToggle id="cc-paste" label="Paste instead" isChecked={pasting} onChange={() => setPasting(!pasting)} /> : null}
         </Inline>
         {pasting ? (
           <TextArea

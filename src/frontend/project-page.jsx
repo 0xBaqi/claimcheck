@@ -20,11 +20,10 @@ import ForgeReconciler, {
   Text,
   TextArea,
   Textfield,
-  Toggle,
   xcss,
 } from '@forge/react';
 import { showFlag } from '@forge/bridge';
-import { call, money, pct, when, ErrorBox } from './shared.jsx';
+import { call, money, pct, when, ErrorBox, LabelledToggle } from './shared.jsx';
 
 const page = xcss({ padding: 'space.300', maxWidth: '1280px', width: '100%' });
 const tile = xcss({
@@ -103,6 +102,11 @@ function Certificates({ data }) {
   );
 }
 
+const VARIATION_NAME = /variation|\bvo\b/i;
+// The newest file is not always the right one when both are on the same issue, so go by the name first.
+const pickFile = (kind, files) =>
+  files.find((f) => VARIATION_NAME.test(f.filename) === (kind === 'variations')) ?? files[0];
+
 function ContractImport({ kind, onDone, canConfigure }) {
   const [issueKey, setIssueKey] = useState('');
   const [files, setFiles] = useState(null);
@@ -123,7 +127,7 @@ function ContractImport({ kind, onDone, canConfigure }) {
     setBusy(null);
     if (!res.ok) return setError(res.error);
     setFiles(res.data.files);
-    setFileId(res.data.files[0]?.id ?? null);
+    setFileId(pickFile(kind, res.data.files)?.id ?? null);
     if (!res.data.files.length) setError(`${res.data.issueKey} has no CSV or .xlsx attachments.`);
   };
 
@@ -149,7 +153,7 @@ function ContractImport({ kind, onDone, canConfigure }) {
     <Stack space="space.150">
       <Inline spread="space-between" alignBlock="center" shouldWrap space="space.100">
         <Heading size="xsmall">{kind === 'boq' ? 'Import the bill of quantities' : 'Import variations'}</Heading>
-        <Toggle id={`cc-paste-${kind}`} label="Paste instead" isChecked={pasting} onChange={() => setPasting(!pasting)} />
+        <LabelledToggle id={`cc-paste-${kind}`} label="Paste instead" isChecked={pasting} onChange={() => setPasting(!pasting)} />
       </Inline>
       {pasting ? (
         <TextArea
@@ -323,7 +327,7 @@ function Settings({ data, reload }) {
           </Box>
         ))}
       </Inline>
-      <Toggle id="cc-retmat" label="Deduct retention on materials on site" isDisabled={disabled} isChecked={Boolean(form.retentionOnMaterials)} onChange={() => set('retentionOnMaterials', !form.retentionOnMaterials)} />
+      <LabelledToggle id="cc-retmat" label="Deduct retention on materials on site" isDisabled={disabled} isChecked={Boolean(form.retentionOnMaterials)} onChange={() => set('retentionOnMaterials', !form.retentionOnMaterials)} />
       <ErrorBox error={error} />
       <Inline space="space.100">
         <LoadingButton appearance="primary" isLoading={busy} isDisabled={disabled} onClick={save}>Save settings</LoadingButton>
